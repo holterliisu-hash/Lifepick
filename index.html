@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="LifePick aitab leida igapäevaseid ideid: mida süüa, mida kinkida, mida teha ja kuidas säästa.">
+<meta name="theme-color" content="#17251f">
+<title>LifePick — Make everyday life easier</title>
+<style>
+:root{--forest:#17251f;--forest2:#263b30;--gold:#c5a875;--cream:#f5f2eb;--paper:#fffefa;--ink:#202a24;--muted:#69756d;--line:#e6e2d9;--radius:20px;--shadow:0 12px 40px #17251f12}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}
+button,input,select{font:inherit}button{cursor:pointer}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+header{background:var(--forest);color:#fff;position:sticky;top:0;z-index:5;border-bottom:1px solid #ffffff1a}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}.logo{font-family:Georgia,serif;font-size:30px;letter-spacing:-1.3px;font-weight:bold;color:white;text-decoration:none}.logo span{color:var(--gold)}
+.navright{display:flex;align-items:center;gap:18px}.navlinks{display:flex;gap:18px}.navlinks a{color:#e2e8e2;text-decoration:none;font-size:13px}.navlinks a:hover{color:var(--gold)}
+.lang{border:1px solid #ffffff55;background:transparent;color:#fff;border-radius:30px;padding:8px 12px;font-size:12px}
+.hero{background:var(--forest);color:#fff;padding:76px 0 84px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:480px;height:480px;border:1px solid #c5a87535;border-radius:50%;right:-120px;top:-210px;box-shadow:0 0 0 55px #c5a87509,0 0 0 110px #c5a87508}
+.eyebrow{color:var(--gold);font-size:11px;letter-spacing:2.5px;text-transform:uppercase;font-weight:700}.hero h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(42px,7vw,76px);line-height:1.02;letter-spacing:-2px;max-width:720px;margin:18px 0}.hero p{color:#d0d9d2;max-width:560px;font-size:17px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{border:0;border-radius:999px;padding:12px 19px;font-weight:650;font-size:13px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;transition:.2s}.btn.primary{background:var(--gold);color:#17251f}.btn.primary:hover{background:#d6bd91;transform:translateY(-1px)}.btn.ghost{border:1px solid #ffffff55;color:white;background:transparent}.btn.dark{background:var(--forest);color:white}.btn.light{background:#e9eee8;color:var(--forest)}
+section{padding:64px 0}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:26px}.sectionhead h2{font:400 clamp(30px,4vw,42px)/1.1 Georgia,serif;margin:8px 0 0}.sectionhead p{color:var(--muted);max-width:420px;margin:0;font-size:14px}
+.tools{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}.tool{grid-column:span 2;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:24px;min-height:190px;box-shadow:0 2px 10px #17251f05;display:flex;flex-direction:column;align-items:flex-start;transition:.2s}.tool:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#d4c6a9}.tool.wide{grid-column:span 3}.toolicon{width:42px;height:42px;border-radius:13px;background:#edf0e9;color:var(--forest);display:grid;place-items:center;font-size:20px;margin-bottom:20px}.tool h3{font:400 23px Georgia,serif;margin:0 0 7px}.tool p{font-size:13px;color:var(--muted);margin:0 0 18px}.tool a{margin-top:auto;color:var(--forest);font-size:12px;font-weight:750;text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:3px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(20px,4vw,34px);box-shadow:var(--shadow);margin-top:22px;scroll-margin-top:100px}.panel h3{font:400 28px Georgia,serif;margin:0 0 6px}.panel .intro{color:var(--muted);font-size:14px;margin:0 0 22px}.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.field{display:flex;flex-direction:column;gap:6px;min-width:170px;flex:1}.field label{font-size:12px;font-weight:700;color:#455249}.field input,.field select{width:100%;border:1px solid var(--line);background:#fff;border-radius:11px;padding:12px;color:var(--ink);outline:none}.field input:focus,.field select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #c5a87522}.result{margin-top:18px;padding:18px;border-radius:14px;background:#edf0e9;border:1px solid #dfe5dc;display:none}.result.show{display:block}.result strong{display:block;font:400 22px Georgia,serif;margin-bottom:5px}.result p{margin:0;color:#526057;font-size:14px}.result .small{font-size:12px;margin-top:8px}
+.surprise{background:var(--forest);color:#fff}.surprise .intro{color:#cbd5cd}.surprise .result{background:#30483a;border-color:#536b59;color:#fff}.surprise .result p{color:#e1e9e2}
+.aboutgrid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.aboutcard{padding:28px;background:#e9ece5;border-radius:var(--radius)}.aboutcard h3{font:400 26px Georgia,serif;margin:0 0 8px}.aboutcard p{color:var(--muted);font-size:14px;margin:0}
+footer{background:var(--forest);color:#fff;padding:34px 0}.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.foot p,.foot a{font-size:12px;color:#cbd5cd}.foot a{margin-left:14px}.disclaimer{font-size:11px;color:#89968d;margin-top:16px}
+@media(max-width:720px){.navlinks{display:none}.hero{padding:58px 0 66px}.tools{grid-template-columns:1fr 1fr}.tool,.tool.wide{grid-column:span 1;padding:18px;min-height:185px}.tool:last-child{grid-column:span 2}.sectionhead{display:block}.sectionhead p{margin-top:12px}.aboutgrid{grid-template-columns:1fr}.nav{height:66px}}
+@media(max-width:420px){.tools{grid-template-columns:1fr}.tool,.tool.wide,.tool:last-child{grid-column:span 1}.controls .btn{width:100%}}
+
+/* LifePick AI assistant */
+#assistant{background:#eef0e9}
+.chat-shell{max-width:850px;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+.chat-head{padding:20px 22px;background:var(--forest);color:white;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.chat-brand{display:flex;align-items:center;gap:12px}.chat-mark{width:42px;height:42px;border-radius:14px;background:var(--gold);color:var(--forest);display:grid;place-items:center;font-size:22px}
+.chat-brand strong{display:block;font:400 22px Georgia,serif}.chat-brand span{font-size:11px;color:#d4ded6}
+.chat-reset{border:1px solid #ffffff55;background:transparent;color:white;border-radius:20px;padding:8px 12px;font-size:12px}
+.chat-messages{height:390px;overflow-y:auto;padding:22px;display:flex;flex-direction:column;gap:14px;background:#fffefa}
+.chat-msg{max-width:86%;padding:13px 16px;border-radius:16px;font-size:14px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.chat-msg.bot{align-self:flex-start;background:#f0f1eb;color:var(--ink);border-bottom-left-radius:5px}
+.chat-msg.user{align-self:flex-end;background:var(--forest);color:white;border-bottom-right-radius:5px}
+.chat-msg.error{border:1px solid #e8c5bd;background:#fff3f0;color:#7a3025}
+.chat-suggestions{display:flex;gap:8px;flex-wrap:wrap;padding:0 20px 15px;background:#fffefa}
+.chat-suggestions button{border:1px solid var(--line);background:white;color:var(--forest);border-radius:20px;padding:8px 12px;font-size:12px}
+.chat-compose{display:flex;gap:10px;padding:16px 18px;border-top:1px solid var(--line);background:white}
+.chat-compose textarea{flex:1;min-width:0;resize:none;max-height:120px;border:1px solid var(--line);border-radius:13px;padding:12px 14px;outline:none;font:inherit;font-size:14px}
+.chat-compose textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #c5a87522}
+.chat-send{width:48px;min-width:48px;border:0;border-radius:13px;background:var(--gold);color:var(--forest);font-size:22px;font-weight:bold}
+.chat-note{text-align:center;padding:0 16px 15px;color:var(--muted);font-size:11px;background:white}
+.chat-send:disabled{opacity:.55;cursor:wait}
+@media(max-width:520px){.chat-messages{height:52vh;min-height:300px;padding:15px}.chat-head{padding:16px}.chat-msg{max-width:94%}.chat-compose{padding:12px}}
+
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="logo" href="#">LifePick<span>.</span></a>
+<div class="navright"><nav class="navlinks"><a href="#assistant" data-et="AI-assistent" data-en="AI assistant">AI-assistent</a><a href="#tools" data-et="Tööriistad" data-en="Tools">Tööriistad</a><a href="#about" data-et="Meist" data-en="About">Meist</a><a href="#contact" data-et="Kontakt" data-en="Contact">Kontakt</a></nav><button class="lang" id="langBtn" aria-label="Change language">EN</button></div>
+</div></header>
+<main>
+<div class="hero"><div class="wrap">
+<div class="eyebrow" data-et="Sinu igapäevane inspiratsioon" data-en="Your everyday inspiration">Sinu igapäevane inspiratsioon</div>
+<h1 data-et="Tee igapäevaelu<br>natuke lihtsamaks." data-en="Make everyday life<br>a little easier.">Tee igapäevaelu<br>natuke lihtsamaks.</h1>
+<p data-et="Leia ideid, avasta uusi võimalusi ja tee igapäevaseid valikuid kergemalt. Kõik vajalik ühest kohast." data-en="Find ideas, discover new possibilities and make everyday choices easier. Everything in one place.">Leia ideid, avasta uusi võimalusi ja tee igapäevaseid valikuid kergemalt. Kõik vajalik ühest kohast.</p>
+<div class="hero-actions"><a class="btn primary" href="#assistant" data-et="Räägi LifePickiga" data-en="Talk to LifePick">Räägi LifePickiga</a><a class="btn ghost" href="#tools" data-et="Avasta tööriistad" data-en="Explore tools">Avasta tööriistad</a><a class="btn ghost" href="#about" data-et="Mis on LifePick?" data-en="What is LifePick?">Mis on LifePick?</a></div>
+</div></div>
+
+<section id="assistant"><div class="wrap">
+<div class="sectionhead"><div><div class="eyebrow" data-et="Sinu personaalne abiline" data-en="Your personal assistant">Sinu personaalne abiline</div><h2 data-et="Küsi LifePickilt mida iganes." data-en="Ask LifePick anything.">Küsi LifePickilt mida iganes.</h2></div><p data-et="Kirjelda oma olukorda, küsi nõu või leia uus idee. LifePick aitab sul mõelda ja järgmise sammu leida." data-en="Describe your situation, ask for advice or find a new idea. LifePick helps you think things through and find your next step.">Kirjelda oma olukorda, küsi nõu või leia uus idee. LifePick aitab sul mõelda ja järgmise sammu leida.</p></div>
+<div class="chat-shell">
+<div class="chat-head"><div class="chat-brand"><div class="chat-mark">✦</div><div><strong>LifePick AI</strong><span data-et="Personaalne AI-assistent" data-en="Personal AI assistant">Personaalne AI-assistent</span></div></div><button class="chat-reset" id="chatReset" type="button" data-et="Uus vestlus" data-en="New chat">Uus vestlus</button></div>
+<div class="chat-messages" id="chatMessages" aria-live="polite"><div class="chat-msg bot" id="chatWelcome" data-et="Tere! Mina olen LifePick. 😊
+
+Küsi julgelt kõike – aitan sul leida ideid, teha plaane, lahendada igapäevaseid küsimusi ja kaaluda erinevaid võimalusi." data-en="Hello! I'm LifePick. 😊
+
+Ask me anything – I can help you explore ideas, make plans, solve everyday questions and think through your options.">Tere! Mina olen LifePick. 😊
+
+Küsi julgelt kõike – aitan sul leida ideid, teha plaane, lahendada igapäevaseid küsimusi ja kaaluda erinevaid võimalusi.</div></div>
+<div class="chat-suggestions" id="chatSuggestions"><button type="button" data-prompt-et="Aita mul leida uus viis lisaraha teenimiseks." data-prompt-en="Help me find a new way to earn extra money.">💡 <span data-et="Uued ideed" data-en="New ideas">Uued ideed</span></button><button type="button" data-prompt-et="Aita mul planeerida odav ja lihtne nädalamenüü." data-prompt-en="Help me plan a simple, affordable weekly menu.">🥗 <span data-et="Igapäevaelu" data-en="Everyday life">Igapäevaelu</span></button><button type="button" data-prompt-et="Aita mul koostada realistlik plaan oma eesmärgi saavutamiseks." data-prompt-en="Help me make a realistic plan to reach my goal.">🎯 <span data-et="Minu eesmärgid" data-en="My goals">Minu eesmärgid</span></button></div>
+<form class="chat-compose" id="chatForm"><textarea id="chatInput" rows="1" placeholder="Kirjuta oma küsimus siia..." aria-label="Sinu küsimus" required></textarea><button class="chat-send" id="chatSend" type="submit" aria-label="Saada">↑</button></form>
+<div class="chat-note" id="chatNote" data-et="LifePick võib eksida. Kontrolli olulist infot ja otsuseid alati ise." data-en="LifePick can make mistakes. Always verify important information and decisions.">LifePick võib eksida. Kontrolli olulist infot ja otsuseid alati ise.</div>
+</div></div></section>
+
+<section id="tools"><div class="wrap">
+<div class="sectionhead"><div><div class="eyebrow" data-et="Vali oma järgmine samm" data-en="Choose your next step">Vali oma järgmine samm</div><h2 data-et="Milles sa abi vajad?" data-en="What do you need help with?">Milles sa abi vajad?</h2></div><p data-et="Väikesed ideed võivad muuta terve päeva. Vali tööriist ja leia endale sobiv lahendus." data-en="Small ideas can change your whole day. Choose a tool and find an idea that works for you.">Väikesed ideed võivad muuta terve päeva. Vali tööriist ja leia endale sobiv lahendus.</p></div>
+<div class="tools">
+<article class="tool"><div class="toolicon">✦</div><h3>Food Finder</h3><p data-et="Leia lihtne toiduidee oma tuju ja eelarve järgi." data-en="Find an easy meal idea based on your mood and budget.">Leia lihtne toiduidee oma tuju ja eelarve järgi.</p><a href="#food" data-et="Leia toiduidee →" data-en="Find a meal →">Leia toiduidee →</a></article>
+<article class="tool"><div class="toolicon">◇</div><h3>Gift Finder</h3><p data-et="Leia kingitus inimesele, kellel on juba kõike." data-en="Find a thoughtful gift for someone who has everything.">Leia kingitus inimesele, kellel on juba kõike.</p><a href="#gift" data-et="Leia kingitus →" data-en="Find a gift →">Leia kingitus →</a></article>
+<article class="tool"><div class="toolicon">⌖</div><h3>Activity Finder</h3><p data-et="Leia tegevusi üksi, sõpradega või perega." data-en="Discover things to do alone, with friends or family.">Leia tegevusi üksi, sõpradega või perega.</p><a href="#activity" data-et="Leia tegevus →" data-en="Find an activity →">Leia tegevus →</a></article>
+<article class="tool wide"><div class="toolicon">€</div><h3>Money Saver</h3><p data-et="Arvuta, kui kiiresti saad oma säästmiseesmärgini jõuda." data-en="Calculate how soon you can reach your savings goal.">Arvuta, kui kiiresti saad oma säästmiseesmärgini jõuda.</p><a href="#money" data-et="Arvuta sääst →" data-en="Calculate savings →">Arvuta sääst →</a></article>
+<article class="tool wide"><div class="toolicon">✧</div><h3>Surprise Me</h3><p data-et="Lase LifePickil pakkuda sulle midagi ootamatut." data-en="Let LifePick suggest something unexpected.">Lase LifePickil pakkuda sulle midagi ootamatut.</p><a href="#surprise" data-et="Üllata mind →" data-en="Surprise me →">Üllata mind →</a></article>
+</div>
+
+<div class="panel" id="food"><h3 data-et="Food Finder — mida täna süüa?" data-en="Food Finder — what should I eat?">Food Finder — mida täna süüa?</h3><p class="intro" data-et="Vali eelarve ja leia lihtne õhtusöögiidee." data-en="Choose a budget and discover a simple meal idea.">Vali eelarve ja leia lihtne õhtusöögiidee.</p><div class="controls"><div class="field"><label data-et="Eelarve inimese kohta" data-en="Budget per person">Eelarve inimese kohta</label><select id="foodBudget"><option value="any" data-et="Pole oluline" data-en="Any budget">Pole oluline</option><option value="low" data-et="Kuni 3 €" data-en="Up to €3">Kuni 3 €</option><option value="mid" data-et="3–6 €" data-en="€3–6">3–6 €</option></select></div><button class="btn dark" id="foodBtn" data-et="Leia toiduidee" data-en="Find a meal">Leia toiduidee</button></div><div class="result" id="foodResult" aria-live="polite"></div></div>
+
+<div class="panel" id="gift"><h3 data-et="Gift Finder — mida kinkida?" data-en="Gift Finder — what should I give?">Gift Finder — mida kinkida?</h3><p class="intro" data-et="Vali kingisaaja ja eelarve. Saad ideid, millest edasi alustada." data-en="Choose the recipient and budget to get ideas to explore.">Vali kingisaaja ja eelarve. Saad ideid, millest edasi alustada.</p><div class="controls"><div class="field"><label data-et="Kellele?" data-en="For whom?">Kellele?</label><select id="giftWho"><option value="friend" data-et="Sõbrale" data-en="A friend">Sõbrale</option><option value="partner" data-et="Partnerile" data-en="A partner">Partnerile</option><option value="parent" data-et="Vanemale" data-en="A parent">Vanemale</option><option value="colleague" data-et="Töökaaslasele" data-en="A colleague">Töökaaslasele</option><option value="any" data-et="Ükskõik kellele" data-en="Anyone">Ükskõik kellele</option></select></div><div class="field"><label data-et="Eelarve" data-en="Budget">Eelarve</label><select id="giftBudget"><option value="low">Kuni 15 € / Up to €15</option><option value="mid">15–40 €</option><option value="high">40 €+</option></select></div><button class="btn dark" id="giftBtn" data-et="Leia kingiidee" data-en="Find a gift">Leia kingiidee</button></div><div class="result" id="giftResult" aria-live="polite"></div></div>
+
+<div class="panel" id="activity"><h3 data-et="Activity Finder — mida teha?" data-en="Activity Finder — what should I do?">Activity Finder — mida teha?</h3><p class="intro" data-et="Leia tegevus vastavalt oma eelarvele ja seltskonnale." data-en="Find an activity based on your budget and company.">Leia tegevus vastavalt oma eelarvele ja seltskonnale.</p><div class="controls"><div class="field"><label data-et="Eelarve" data-en="Budget">Eelarve</label><select id="actBudget"><option value="free" data-et="Tasuta" data-en="Free">Tasuta</option><option value="low" data-et="Kuni 10 €" data-en="Up to €10">Kuni 10 €</option><option value="any" data-et="Pole oluline" data-en="Any budget">Pole oluline</option></select></div><div class="field"><label data-et="Kellega?" data-en="With whom?">Kellega?</label><select id="actWho"><option value="solo" data-et="Üksi" data-en="Alone">Üksi</option><option value="friends" data-et="Sõpradega" data-en="With friends">Sõpradega</option><option value="family" data-et="Perega" data-en="With family">Perega</option><option value="any" data-et="Pole oluline" data-en="Anyone">Pole oluline</option></select></div><button class="btn dark" id="actBtn" data-et="Leia tegevus" data-en="Find an activity">Leia tegevus</button></div><div class="result" id="actResult" aria-live="polite"></div></div>
+
+<div class="panel" id="money"><h3 data-et="Money Saver — säästmiskalkulaator" data-en="Money Saver — savings calculator">Money Saver — säästmiskalkulaator</h3><p class="intro" data-et="Arvuta, kui kaua läheb aega sinu eesmärgi saavutamiseks." data-en="Calculate how long it will take to reach your goal.">Arvuta, kui kaua läheb aega sinu eesmärgi saavutamiseks.</p><div class="controls"><div class="field"><label data-et="Säästmiseesmärk (€)" data-en="Savings goal (€)">Säästmiseesmärk (€)</label><input id="goal" type="number" min="1" placeholder="500"></div><div class="field"><label data-et="Säästan kuus (€)" data-en="Monthly savings (€)">Säästan kuus (€)</label><input id="monthly" type="number" min="1" placeholder="50"></div><button class="btn dark" id="moneyBtn" data-et="Arvuta" data-en="Calculate">Arvuta</button></div><div class="result" id="moneyResult" aria-live="polite"></div></div>
+
+<div class="panel surprise" id="surprise"><h3 data-et="Surprise Me — üllata mind!" data-en="Surprise Me — surprise me!">Surprise Me — üllata mind!</h3><p class="intro" data-et="Mõnikord on parim plaan see, mida sa ise ei planeerinud." data-en="Sometimes the best plan is the one you didn't make.">Mõnikord on parim plaan see, mida sa ise ei planeerinud.</p><button class="btn primary" id="surpriseBtn" data-et="Anna mulle idee ✨" data-en="Give me an idea ✨">Anna mulle idee ✨</button><div class="result" id="surpriseResult" aria-live="polite"></div></div>
+</div></section>
+
+<section id="about"><div class="wrap"><div class="sectionhead"><div><div class="eyebrow" data-et="Meie mõte" data-en="Our idea">Meie mõte</div><h2 data-et="Vähem mõtlemist. Rohkem elamist." data-en="Less overthinking. More living.">Vähem mõtlemist. Rohkem elamist.</h2></div></div><div class="aboutgrid"><div class="aboutcard"><h3 data-et="Mis on LifePick?" data-en="What is LifePick?">Mis on LifePick?</h3><p data-et="LifePick on lihtne igapäevaste ideede ja väikeste tööriistade keskkond. Meie eesmärk on aidata sul leida inspiratsiooni, teha valikuid ja säästa aega." data-en="LifePick is a simple collection of everyday ideas and useful little tools. Our goal is to help you find inspiration, make choices and save time.">LifePick on lihtne igapäevaste ideede ja väikeste tööriistade keskkond. Meie eesmärk on aidata sul leida inspiratsiooni, teha valikuid ja säästa aega.</p></div><div class="aboutcard"><h3 data-et="Me alles alustame" data-en="We're just getting started">Me alles alustame</h3><p data-et="LifePick areneb koos oma kasutajatega. Kui sul on idee või ettepanek, anna meile sellest teada." data-en="LifePick will grow with its users. If you have an idea or suggestion, let us know.">LifePick areneb koos oma kasutajatega. Kui sul on idee või ettepanek, anna meile sellest teada.</p></div></div></div></section>
+</main>
+<footer id="contact"><div class="wrap"><div class="foot"><a class="logo" href="#">LifePick<span>.</span></a><div><a href="mailto:hello@lifepick.example" data-et="Võta ühendust" data-en="Contact us">Võta ühendust</a><a href="#about" data-et="Meist" data-en="About">Meist</a></div><p>© <span id="year"></span> LifePick</p></div><div class="disclaimer" data-et="Ideed on üldised soovitused. Hinnad ja saadavus võivad muutuda. Säästmiskalkulaator ei arvesta intressi ega makse." data-en="Ideas are general suggestions. Prices and availability may change. The savings calculator does not account for interest or taxes.">Ideed on üldised soovitused. Hinnad ja saadavus võivad muutuda. Säästmiskalkulaator ei arvesta intressi ega makse.</div></div></footer>
+<script>
+const meals=[
+{et:"Kreemjas tomati-oapasta",en:"Creamy tomato and bean pasta",descEt:"Keeda pasta, kuumuta pannil tomatikaste ja oad ning sega kokku. Lisa maitserohelist.",descEn:"Cook pasta, warm tomato sauce and beans in a pan, then combine. Add herbs.",budget:"low"},
+{et:"Kana-riisikauss köögiviljadega",en:"Chicken and rice bowl with vegetables",descEt:"Prae kana, lisa külmutatud köögiviljad ja serveeri keedetud riisiga.",descEn:"Cook chicken, add frozen vegetables and serve with cooked rice.",budget:"mid"},
+{et:"Ahjukartul kodujuustuga",en:"Baked potatoes with cottage cheese",descEt:"Küpseta kartulid pehmeks ja serveeri kodujuustu ning värske salatiga.",descEn:"Bake potatoes until tender and serve with cottage cheese and fresh salad.",budget:"low"},
+{et:"Munariis köögiviljadega",en:"Egg fried rice with vegetables",descEt:"Kasuta eelmisest päevast jäänud riisi, lisa muna ja köögiviljad ning kuumuta pannil.",descEn:"Use leftover rice, add egg and vegetables, and stir-fry.",budget:"low"},
+{et:"Ahjulõhe ja kuskuss",en:"Oven salmon with couscous",descEt:"Küpseta lõhe sidruniga ja serveeri kiire kuskussiga.",descEn:"Bake salmon with lemon and serve with quick couscous.",budget:"mid"}
+];
+const gifts={
+friend:{low:["Lemmiksnäkkidest kokku pandud kinkekott","Väike taim ilusas potis","Isikupärane fotoraam"],mid:["Kohviku või kino kinkekaart","Lauamäng või pusle","Personaalne kruus või termos"],high:["Elamuskingitus","Kontserdi- või üritusepiletid","Kvaliteetne aksessuaar"]},
+partner:{low:["Käsitsi kirjutatud kirjade komplekt","Lemmikmaiustuste karp","Ühine kodune filmiõhtu"],mid:["Lemmikhobi väike tarvik","Koos veedetud päeva kinkekaart","Hea lõhnaküünal või hoolduskomplekt"],high:["Ühine elamus või minireis","Tehnikatarvik","Kvaliteetne isiklik aksessuaar"]},
+parent:{low:["Lemmiktee või -kohvi komplekt","Ühine foto raamis","Kodune küpsetis"],mid:["Teatri- või kinopilet","Raamat huvipakkuval teemal","Maitseelamuse komplekt"],high:["Spaapäev","Kontserdipiletid","Eriline ühine elamus"]},
+colleague:{low:["Hea šokolaad","Väike märkmik","Kohvipakk"],mid:["Termostass","Lauataim","Kohviku kinkekaart"],high:["Kvaliteetne kontoritarvik","Elamuskingitus","Gurmeekink"]},
+any:{low:["Lemmikmaiustused","Väike taim","Käsitsi tehtud kaart"],mid:["Kinkekaart","Raamat","Elamus kahele"],high:["Eriline elamus","Kvaliteetne aksessuaar","Hobiga seotud kingitus"]}
+};
+const activities=[
+{et:"Mine 30-minutilisele jalutuskäigule uues piirkonnas",en:"Take a 30-minute walk in a new neighbourhood",cost:"free",who:["solo","friends","family"]},
+{et:"Korralda kodus lauamänguõhtu",en:"Host a board-game night at home",cost:"free",who:["friends","family"]},
+{et:"Tee telefoniga 10 pildist koosnev fotoprojekt",en:"Create a 10-photo project with your phone",cost:"free",who:["solo","friends"]},
+{et:"Valmista kodus uus retsept",en:"Try a new recipe at home",cost:"low",who:["solo","friends","family"]},
+{et:"Avasta tasuta muuseum või näitus",en:"Visit a free museum or exhibition",cost:"free",who:["solo","friends","family"]},
+{et:"Korralda piknik",en:"Plan a picnic",cost:"low",who:["friends","family"]},
+{et:"Õpi selgeks üks uus oskus YouTube'i abil",en:"Learn a new skill with a free online tutorial",cost:"free",who:["solo"]},
+{et:"Tee kodune filmiõhtu teemavalikuga",en:"Have a themed movie night at home",cost:"free",who:["solo","friends","family"]}
+];
+const surprises=[
+["Tee täna üks asi, mida oled kaua edasi lükanud.","Do one thing today that you've been putting off."],
+["Saada kellelegi siiras kompliment.","Send someone a genuine compliment."],
+["Avasta tänaval üks koht, millest oled alati mööda kõndinud.","Discover a place you've always walked past."],
+["Proovi täna uut retsepti või maitset.","Try a new recipe or flavour today."],
+["Pane 10 minutiks telefon käest ja jaluta õues.","Put your phone away for 10 minutes and go outside."],
+["Kirjuta üles kolm asja, mida tahad järgmisel kuul proovida.","Write down three things you want to try next month."],
+["Kuula tervet albumit, mida sa varem kuulanud pole.","Listen to an entire album you've never heard before."]
+];
+let lang="et";
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function show(id,title,desc,small=""){const el=document.getElementById(id);el.innerHTML=`<strong>${title}</strong><p>${desc}</p>${small?`<p class="small">${small}</p>`:""}`;el.classList.add("show")}
+function setLang(next){lang=next;document.documentElement.lang=lang;document.getElementById("langBtn").textContent=lang==="et"?"EN":"ET";document.querySelectorAll("[data-et]").forEach(el=>{const val=el.dataset[lang];if(val!==undefined)el.innerHTML=val});document.title=lang==="et"?"LifePick — Tee igapäevaelu lihtsamaks":"LifePick — Make everyday life easier";document.getElementById("chatInput").placeholder=lang==="et"?"Kirjuta oma küsimus siia...":"Type your question here..."}
+document.getElementById("langBtn").addEventListener("click",()=>setLang(lang==="et"?"en":"et"));
+document.getElementById("foodBtn").addEventListener("click",()=>{const b=document.getElementById("foodBudget").value;let a=meals.filter(x=>b==="any"||x.budget===b);let m=pick(a);show("foodResult",lang==="et"?m.et:m.en,lang==="et"?m.descEt:m.descEn,lang==="et"?"Kontrolli alati koostisosi ja enda toidueelistusi.":"Always check ingredients and your own dietary preferences.")});
+document.getElementById("giftBtn").addEventListener("click",()=>{const who=document.getElementById("giftWho").value,b=document.getElementById("giftBudget").value;let idea=pick(gifts[who][b]);show("giftResult",idea,lang==="et"?"Väike mõte, millest saad kingituse edasi kujundada.":"A starting point you can personalise to make the gift special.")});
+document.getElementById("actBtn").addEventListener("click",()=>{const b=document.getElementById("actBudget").value,w=document.getElementById("actWho").value;let a=activities.filter(x=>(b==="any"||x.cost===b||b==="low"&&x.cost==="free")&&(w==="any"||x.who.includes(w)));let v=pick(a);show("actResult",lang==="et"?v.et:v.en,lang==="et"?"Kohanda ideed oma asukoha, ilma ja võimaluste järgi.":"Adapt the idea to your location, weather and circumstances.")});
+document.getElementById("moneyBtn").addEventListener("click",()=>{const g=Number(document.getElementById("goal").value),m=Number(document.getElementById("monthly").value);if(g<=0||m<=0){show("moneyResult",lang==="et"?"Sisesta mõlemad summad":"Enter both amounts",lang==="et"?"Mõlemad väärtused peavad olema suuremad kui null.":"Both values must be greater than zero.");return}const months=Math.ceil(g/m),date=new Date();date.setMonth(date.getMonth()+months);const d=date.toLocaleDateString(lang==="et"?"et-EE":"en-GB",{month:"long",year:"numeric"});show("moneyResult",lang==="et"?`Eesmärk täitub umbes ${months} kuuga.`:`You'll reach your goal in about ${months} months.`,lang==="et"?`Kui säästad iga kuu ${m.toFixed(2)} €, jõuad ${g.toFixed(2)} € eesmärgini ligikaudu ${d}.`:`Saving €${m.toFixed(2)} each month gets you to €${g.toFixed(2)} around ${d}.`,lang==="et"?"Arvutus ei arvesta intressi ega ootamatuid kulusid.":"This estimate excludes interest and unexpected expenses.")});
+document.getElementById("surpriseBtn").addEventListener("click",()=>{const s=pick(surprises);show("surpriseResult",s[lang==="et"?0:1],lang==="et"?"Võta seda väikese inspiratsioonina — vali alati endale sobiv tegevus.":"Take it as a little inspiration — choose what feels right for you.")});
+document.getElementById("year").textContent=new Date().getFullYear();
+
+// LifePick AI connection – API key stays safely on the Cloudflare Worker.
+const LIFEPICK_API = "https://lifepick-ai.holterliisu.workers.dev";
+const chatMessagesEl = document.getElementById("chatMessages");
+const chatInput = document.getElementById("chatInput");
+const chatForm = document.getElementById("chatForm");
+const chatSend = document.getElementById("chatSend");
+const chatSuggestions = document.getElementById("chatSuggestions");
+let chatHistory = [];
+function addChatMessage(text, who, extraClass="") {
+  const node = document.createElement("div");
+  node.className = `chat-msg ${who} ${extraClass}`.trim();
+  node.textContent = text;
+  chatMessagesEl.appendChild(node);
+  chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+  return node;
+}
+async function sendLifePickMessage(rawText) {
+  const message = (rawText || "").trim();
+  if (!message || chatSend.disabled) return;
+  chatSuggestions.style.display = "none";
+  addChatMessage(message, "user");
+  chatInput.value = "";
+  chatInput.style.height = "auto";
+  chatSend.disabled = true;
+  chatSend.textContent = "…";
+  const thinking = addChatMessage(lang === "et" ? "LifePick mõtleb…" : "LifePick is thinking…", "bot");
+  const nextHistory = [...chatHistory, { role: "user", content: message }].slice(-20);
+  try {
+    const response = await fetch(LIFEPICK_API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message, history: nextHistory })
+    });
+    const data = await response.json().catch(() => ({}));
+    thinking.remove();
+    if (!response.ok || !data.success || !data.reply) {
+      throw new Error(data.error || (lang === "et" ? "Vastus ei õnnestunud. Proovi uuesti." : "The response failed. Please try again."));
+    }
+    addChatMessage(data.reply, "bot");
+    chatHistory = [...nextHistory, { role: "assistant", content: data.reply }].slice(-20);
+  } catch (error) {
+    thinking.remove();
+    addChatMessage((lang === "et" ? "Vabandust! " : "Sorry! ") + (error.message || (lang === "et" ? "Ühendus ebaõnnestus." : "Connection failed.")), "bot", "error");
+  } finally {
+    chatSend.disabled = false;
+    chatSend.textContent = "↑";
+    chatInput.focus();
+  }
+}
+chatForm.addEventListener("submit", event => {
+  event.preventDefault();
+  sendLifePickMessage(chatInput.value);
+});
+chatInput.addEventListener("input", () => {
+  chatInput.style.height = "auto";
+  chatInput.style.height = Math.min(chatInput.scrollHeight, 120) + "px";
+});
+chatSuggestions.querySelectorAll("button").forEach(button => {
+  button.addEventListener("click", () => sendLifePickMessage(button.dataset[lang === "et" ? "promptEt" : "promptEn"]));
+});
+document.getElementById("chatReset").addEventListener("click", () => {
+  chatHistory = [];
+  chatMessagesEl.innerHTML = "";
+  const welcome = document.createElement("div");
+  welcome.className = "chat-msg bot";
+  welcome.textContent = lang === "et"
+    ? "Tere jälle! Mina olen LifePick. 😊 Milles saan sind aidata?"
+    : "Hello again! I'm LifePick. 😊 How can I help you?";
+  chatMessagesEl.appendChild(welcome);
+  chatSuggestions.style.display = "flex";
+  chatInput.focus();
+});
+
+</script>
+</body></html>
